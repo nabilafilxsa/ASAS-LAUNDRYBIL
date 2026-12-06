@@ -1,58 +1,104 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Ini dia teks **README.md** murni yang siap kamu **Copy-Paste (Ctrl+C, Ctrl+V)** ke dalam file `README.md` di folder project Laravel kamu. Tidak perlu diedit lagi.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+```markdown
+# 🧺 Sistem Informasi Laundry Express
 
-## About Laravel
+Aplikasi web berbasis Laravel untuk mengelola pesanan jasa cuci dan setrika. Aplikasi ini memiliki dua peran pengguna: **Admin** (mengelola layanan dan melihat laporan) dan **Kasir** (mencatat transaksi pelanggan). 
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Proyek ini dibangun sebagai pemenuhan tugas praktik dengan menerapkan standar pengembangan Laravel (MVC), relasi database, keamanan dasar, dan desain antarmuka responsif.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Fitur Utama
+- **Autentikasi & Otorisasi:** Login terpisah untuk Admin dan Kasir (menggunakan Laravel Breeze).
+- **Quick Login:** Tombol pintas di halaman login untuk masuk sebagai Admin atau Kasir tanpa perlu mengetik email/password.
+- **Dashboard Statistik:** Menampilkan ringkasan total transaksi, pesanan diproses, pesanan selesai, dan total pendapatan lunas.
+- **CRUD Layanan:** Admin dapat menambah, mengubah, dan menghapus jenis layanan laundry (Reguler, Ekspres, Superkilat, dll).
+- **Transaksi Pemesanan:** Kasir dapat mencatat pesanan baru dengan fitur hitung total biaya otomatis (Harga × Berat).
+- **Manajemen Status:** Mengubah status pesanan (Antrean, Proses, Selesai) dan status pembayaran (Lunas, Belum Lunas).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🛠️ Prasyarat (Requirements)
+Sebelum menjalankan proyek ini, pastikan perangkat kamu telah terinstal:
+- PHP (minimal versi 8.2)
+- Composer
+- Node.js & NPM
+- MySQL (via XAMPP, Laragon, atau sejenisnya)
+- Git (opsional)
 
-## Learning Laravel
+## 🚀 Cara Instalasi & Menjalankan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Ikuti langkah-langkah berikut untuk menjalankan proyek ini di komputer lokal (localhost):
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**1. Clone atau Extract Project**
+Letakkan folder project di dalam direktori server lokal kamu (misal `C:\xampp\htdocs\laundry-abel`).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+**2. Install Dependency PHP & Node.js**
+Buka terminal di dalam folder project, lalu jalankan:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**3. Salin File Environment (.env)**
+Duplikat file `.env.example` menjadi `.env`:
+```bash
+copy .env.example .env
+```
+*(Jika menggunakan Git Bash atau Mac/Linux, gunakan perintah `cp .env.example .env`)*
 
-## Contributing
+**4. Konfigurasi Database**
+- Buka phpMyAdmin, buat database baru dengan nama **`db_laundrybel`**.
+- Buka file `.env`, cari dan sesuaikan bagian database:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_laundrybel
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**5. Generate Application Key**
+```bash
+php artisan key:generate
+```
 
-## Code of Conduct
+**6. Migrasi Database & Isi Data Awal (Seeder)**
+Perintah ini akan membuat tabel dan memasukkan data dummy (Akun Admin, Kasir, Layanan, dan Transaksi contoh):
+```bash
+php artisan migrate --seed
+```
+*(Jika database sudah pernah di-migrate dan ingin mereset dari awal, gunakan `php artisan migrate:fresh --seed`)*
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**7. Build Aset Frontend**
+```bash
+npm run build
+```
 
-## Security Vulnerabilities
+**8. Jalankan Server Lokal**
+```bash
+php artisan serve
+```
+Buka browser dan akses: `http://127.0.0.1:8000`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🔑 Akun Uji Coba (Login)
+Kamu dapat menggunakan tombol pintas di halaman login, atau memasukkan kredensial berikut secara manual:
 
-## License
+| Peran (Role) | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@gmail.com` | `password` |
+| **Kasir** | `kasir@gmail.com` | `password` |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 📁 Struktur Database Utama
+- **`users`**: Menyimpan data admin dan kasir (termasuk kolom `role`).
+- **`services`**: Menyimpan data master layanan cuci beserta harga dan estimasi waktunya.
+- **`orders`**: Menyimpan data header transaksi (Nama, No HP, Total Harga, Status, Pembayaran).
+- **`order_details`**: Menyimpan detail rincian pesanan (Terhubung dengan `orders` dan `services`).
+
+## 👨‍💻 Teknologi yang Digunakan
+- **Framework:** Laravel 11/12
+- **Bahasa:** PHP 8.x, JavaScript (Vanilla)
+- **Database:** MySQL
+- **CSS Framework:** Tailwind CSS (Bawaan Laravel Breeze)
+
+---
+*Dibuat untuk keperluan Ujian Praktik (ASAS) Rekayasa Perangkat Lunak.*
+```
