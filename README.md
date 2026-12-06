@@ -1,4 +1,3 @@
-Ini dia teks **README.md** murni yang siap kamu **Copy-Paste (Ctrl+C, Ctrl+V)** ke dalam file `README.md` di folder project Laravel kamu. Tidak perlu diedit lagi.
 
 ```markdown
 # 🧺 Sistem Informasi Laundry Express
